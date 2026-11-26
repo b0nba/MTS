@@ -88,7 +88,7 @@ def get_delta(to_compare: np.ndarray):
 
     return to_compare[id_included] - to_compare[id_excluded]
 
-def optimize_space(normal_data, abnormal_data, oa_design, force_guess):
+def optimize_space(normal_data, abnormal_data, oa_design, force_guess=False):
     snrs = get_snrs(oa_design, normal_data, abnormal_data)
     compared = compare_snr(oa_design, snrs)
     deltas = get_delta(compared)
@@ -96,26 +96,14 @@ def optimize_space(normal_data, abnormal_data, oa_design, force_guess):
     selected_features = deltas > 0
 
     if not np.any(selected_features):
-        if force_guess:
-            warnings.warn(
-                "MTS optimization did not select any features and "
-                "force_guess is True.\nA feature was chosen randomly.",
-                RuntimeWarning
-            )
-
-            # Randomly select one feature
-            random_feature = np.random.choice(normal_data.shape[1])
-
-            selected_features = np.zeros(normal_data.shape[1], dtype=bool)
-            selected_features[random_feature] = True
-
-        else:
-            raise ValueError(
-                "MTS optimization did not select any features."
-            )
-
-    selected_normal_data = normal_data[:, selected_features]
-    optimized_space = get_normal_space(selected_normal_data)
+        optimized_space = None
+        warnings.warn(
+            "MTS optimization did not select any features.",
+            RuntimeWarning
+        )
+    else:
+        selected_normal_data = normal_data[:, selected_features]
+        optimized_space = get_normal_space(selected_normal_data)
 
     return optimized_space, selected_features
 

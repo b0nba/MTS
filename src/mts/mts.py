@@ -7,10 +7,9 @@ import mts._threshold as threshold
 
 class MTS(ClassifierMixin, BaseEstimator):
 
-    def __init__(self, opt, alpha = 0.05, force_guess = False):
+    def __init__(self, opt, alpha = 0.05):
         self.opt = opt # for now a placeholder
         self.alpha = alpha # for now a placeholder
-        self.force_guess = force_guess
 
     def fit(self, X, y):
 
