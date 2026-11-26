@@ -7,9 +7,10 @@ import mts._threshold as threshold
 
 class MTS(ClassifierMixin, BaseEstimator):
 
-    def __init__(self, opt, alpha = 0.05):
+    def __init__(self, opt, alpha = 0.05, force_guess = False):
         self.opt = opt # for now a placeholder
         self.alpha = alpha # for now a placeholder
+        self.force_guess = force_guess
 
     def fit(self, X, y):
 
@@ -22,6 +23,7 @@ class MTS(ClassifierMixin, BaseEstimator):
             normal_data=normal_data,
             abnormal_data=abnormal_data,
             oa_design=self.opt,
+            force_guess=self.force_guess,
         )
 
         feature_count = np.sum(self.selected_features_)
