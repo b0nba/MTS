@@ -21,8 +21,7 @@ class MTS(ClassifierMixin, BaseEstimator):
         self.optimized_space_, self.selected_features_ = m.optimize_space(
             normal_data=normal_data,
             abnormal_data=abnormal_data,
-            oa_design=self.opt,
-            force_guess=self.force_guess,
+            oa_design=self.opt
         )
 
         feature_count = np.sum(self.selected_features_)
